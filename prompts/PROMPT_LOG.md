@@ -48,3 +48,25 @@ First, we need to Create a Laravel project ,Configure the PostgreSQL database ,C
 The project setup is done, and everything is working fine. Please guide me through creating a public repository and committing this initial project setup.
 
 ---
+
+## Prompt 006 — Phase 2: Database Design and Eloquent Relationships
+
+Now, let's proceed to Phase 2.
+
+We are going to set up the database tables, models, and relationships for our project.
+
+As discussed, let's create the following tables:
+Products,Customers,Orders,Order Items
+
+Please provide:
+1. Artisan commands to create the migrations, models, factories, and seeders.
+2. Complete migration code for all four tables.
+3. Models with the required relationships.
+4. Factories and seeders to populate the database with sample data.
+5. Any additional tables or relationships that may be necessary for our project.
+
+We also need to configure a low-stock threshold. For now, let's manage it through the .env file.
+
+Please provide the complete code and implementation details for Phase 2.
+
+---
