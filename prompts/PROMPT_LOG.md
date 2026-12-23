@@ -70,3 +70,25 @@ We also need to configure a low-stock threshold. For now, let's manage it throug
 Please provide the complete code and implementation details for Phase 2.
 
 ---
+
+## Prompt 007 — Phase 3: End-to-End API Development
+
+All good. Now, in Phase 3, we are going to handle end-to-end API development.
+
+I'll list our three screens, and we are going to implement APIs for them based on our requirements.
+1. Order Creation Screen
+2. Order History Screen
+3. Inventory Management Screen
+Implement APIs for the above modules.
+
+Also, when an order is created, use a Job to send a confirmation email to the customer. Implement that logic as well.
+
+For API development, we are going to follow a dedicated Service approach. I want the controllers to be thin.
+
+So, create Form Requests for data validation and API Resources for responses. Implement the business logic in Services.
+
+Also, maintain a proper response structure throughout the application.
+
+Give me the complete code for this phase.
+
+Also, provide a Postman collection for testing these APIs.

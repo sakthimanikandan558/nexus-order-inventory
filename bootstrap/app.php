@@ -1,5 +1,7 @@
 <?php
 
+use App\Exceptions\ApiExceptionRenderer;
+use App\Exceptions\InsufficientStockException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,7 +18,16 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->dontReport([InsufficientStockException::class]);
+
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+            fn (Request $request, \Throwable $exception): bool =>
+                $request->is('api', 'api/*') || $request->expectsJson()
         );
-    })->create();
+
+        $exceptions->render(
+            fn (\Throwable $exception, Request $request) =>
+                ApiExceptionRenderer::render($exception, $request)
+        );
+    })
+    ->create();
