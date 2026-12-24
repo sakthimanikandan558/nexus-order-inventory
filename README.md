@@ -1,58 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NEXUS — Order & Inventory Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+NEXUS lets retail counters record sales against a shared product catalogue. A cashier can look up a customer by email, collect payment, issue a receipt and review earlier orders. PostgreSQL checks stock again at checkout so two counters cannot both sell the same last unit.
 
-## About Laravel
+[API reference](docs/API.md) · [Technical decisions](docs/TECHNICAL_DECISIONS.md) · [Postman collection](docs/postman/NEXUS.postman_collection.json) · [AI prompt log](prompts/PROMPT_LOG.md)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Screen | Local URL | What to try |
+| --- | --- | --- |
+| Create new order | [Open checkout](http://127.0.0.1:8000/) | Find a customer, add products and print a receipt |
+| Order history | [Find orders](http://127.0.0.1:8000/orders/history) | Search by email and open a saved order |
+| Inventory | [Review stock](http://127.0.0.1:8000/inventory) | Search by code or name and filter low or empty stock |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Local installation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Use a local development machine with PostgreSQL running. The application has no sign-in or access controls. Use sample data and keep the server on localhost.
 
-## Learning Laravel
+- 64-bit PHP 8.5 recommended. The locked dependencies require at least PHP 8.4.1. Enable PDO PostgreSQL, mbstring, XML, ctype, fileinfo, OpenSSL and the other extensions checked by Composer.
+- Composer 2 and a PostgreSQL role with permission to create tables in both databases.
+- Node.js 22.12+ and npm. The frontend uses Blade, Alpine.js 3, Tailwind CSS 4 and Vite 8.
+- Internet access for dependencies and the Vite font download.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Install dependencies
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Clone the repository using GitHub's **Code** menu. Run the commands from the directory containing `artisan`. For a fresh checkout only, create the local environment file.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sh
+composer install
+php -r "copy('.env.example', '.env');"
+php artisan key:generate
+npm ci
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Keep an existing `.env` if you already have one. For live frontend changes, run `npm run dev` in a separate terminal.
 
-## Contributing
+### 2. Configure PostgreSQL
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Create two empty databases with your PostgreSQL administrator account. Run each statement separately outside a transaction, using psql or a database client.
 
-## Code of Conduct
+```sql
+CREATE DATABASE nexus;
+CREATE DATABASE nexus_testing;
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Set the following values in `.env`. Substitute your local PostgreSQL username and password. Keep the generated `APP_KEY` and leave `DB_URL` unset.
 
-## Security Vulnerabilities
+```dotenv
+APP_NAME=NEXUS
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=nexus
+DB_USERNAME=postgres
+DB_PASSWORD=
+QUEUE_CONNECTION=database
+MAIL_MAILER=log
+LOG_CHANNEL=stack
+LOG_STACK=single
+INVENTORY_LOW_STOCK_THRESHOLD=10
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The migrations use PostgreSQL check constraints. SQLite cannot run this schema unchanged.
 
-## License
+### 3. Create tables and start Laravel
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```sh
+php artisan config:clear
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+In another terminal, from the same directory, start the queue worker.
+
+```sh
+php artisan queue:work database --queue=default
+```
+
+Open [checkout](http://127.0.0.1:8000/) and check [API health](http://127.0.0.1:8000/api/health). The health route confirms Laravel is responding. [Products](http://127.0.0.1:8000/api/products) also exercises the database.
+
+## First sale
+
+The seeders add eight products and four customers to an empty database. Running the seeders again preserves existing stock.
+
+1. Enter `thomas@example.com` at checkout. The customer name should resolve to Thomas.
+2. Add two units of Toothpaste (`PRD-001`). The subtotal is ₹100.00. Tax at 8% brings the total to ₹108.00.
+3. Enter ₹120.00 and complete the sale. The receipt shows ₹12.00 change.
+4. Look up the same email in Order History. Check that Toothpaste has fallen from 25 to 23 units in Inventory.
+5. Look for the confirmation addressed to Thomas in `storage/logs/laravel.log` after the worker processes the job. The log mailer sends no external email.
+
+To try a new customer, enter an unused example email and supply a name. To exercise insufficient stock, use the [Postman collection](docs/postman/NEXUS.postman_collection.json) on a disposable seeded database. The browser limits quantities to available stock.
+
+## Assumptions
+
+- One store uses a shared catalogue and INR prices before tax. Quantities are whole units. The server calculates prices, tax and change.
+- Each normalized email identifies one customer. New customers need a name. Existing customer names stay unchanged.
+- Repeated product lines are combined before stock checks and tax rounding. A shortage rejects the whole sale.
+- The cashier screen requires sufficient cash. API clients may omit payment, which leaves both payment fields null.
+- Low stock means strictly below the configured threshold. With a threshold of 10, zero counts as both low and out of stock. The summary counts overlap.
+- Inventory is a read-only view. Orders reduce stock. Restocking, refunds, login and real email delivery are outside this exercise.
+
+See [Technical decisions](docs/TECHNICAL_DECISIONS.md) for locking, receipt history, queue failures and limitations.
+
+## Automated checks
+
+**Use an isolated test database.** `phpunit.xml` forces PostgreSQL and `nexus_testing`. The suite uses `RefreshDatabase` and can recreate tables. Confirm that the configured host and role are local, `DB_URL` is unset and `nexus_testing` contains no valuable records.
+
+```sh
+php artisan config:clear
+php artisan test
+node --test tests/Frontend/nexus.test.mjs
+```
+
+To isolate rollback and stock cases, run `php artisan test --filter=OrderStockTest`. The PHP suite covers calculations, validation, database changes, pagination, Blade rendering and queued mail. The Node suite exercises client-side state and calculations.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| SQL error near `CONSTRAINT` | Confirm `DB_CONNECTION=pgsql` and clear cached configuration. |
+| Missing Vite manifest or unstyled page | Run `npm ci` and `npm run build`. Remove a stale `public/hot` only if the Vite development server has stopped. |
+| Sale succeeds but no confirmation appears | Check `meta.confirmation_queued`, the queue worker terminal and `php artisan queue:failed`. Restart workers after changing configuration. |
+| Stock changed during checkout | Review the refreshed quantities and adjust the cart. If a request timed out, check history before resubmitting. |

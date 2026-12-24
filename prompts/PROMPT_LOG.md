@@ -125,3 +125,13 @@ Also, I have one suggestion to discuss: Should we add a global loading screen wh
 
 I have tested the UI, and everything is working fine. All screens and functionalities are working as expected.
 Now, we need to write PHPUnit tests to cover all scenarios, including edge cases such as insufficient stock.
+
+---
+
+## Prompt 012 — Documentation planning
+
+Need to prepare the following documentation for the final submission:
+1. Write a professional README.
+2. Document the installation instructions.
+3. Document the API endpoints.
+4. Document the assumptions and technical decisions.
