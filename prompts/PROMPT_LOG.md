@@ -110,7 +110,7 @@ Please make sure pagination is handled properly.
 
 ---
 
-## Prompt 009 — Phase 4: UI Bug Fixes
+## Prompt 010 — Phase 5: UI Bug Fixes
 
 The UI and functionality look good.
 
@@ -118,3 +118,10 @@ A few minor changes are needed:
 1. In the Inventory Management screen, add appropriate icons to the respective cards.
 2. In the Create New Order screen, the border around the incrementer text field in the added order items doesn't look good. Please remove it.
 Also, I have one suggestion to discuss: Should we add a global loading screen while pages are loading, or is it better to leave it as it is?
+
+---
+
+## Prompt 011 — Phase 6: Testing
+
+I have tested the UI, and everything is working fine. All screens and functionalities are working as expected.
+Now, we need to write PHPUnit tests to cover all scenarios, including edge cases such as insufficient stock.
