@@ -92,3 +92,29 @@ Also, maintain a proper response structure throughout the application.
 Give me the complete code for this phase.
 
 Also, provide a Postman collection for testing these APIs.
+
+---
+
+## Prompt 008 — Order History API Clarification
+
+I have tested all the APIs using Postman locally, and everything is working fine. I have also run the PHPUnit tests for these APIs, and all test cases have passed.
+Before moving on to the UI part, I have one doubt. Why do we need two endpoints for order history?
+/orders/history and get('/orders')
+
+---
+
+## Prompt 009 — Phase 4: UI Development and API Integration
+
+Everything looks good to me. We can now proceed with Phase 4: UI Development.
+Please make sure pagination is handled properly.
+
+---
+
+## Prompt 009 — Phase 4: UI Bug Fixes
+
+The UI and functionality look good.
+
+A few minor changes are needed:
+1. In the Inventory Management screen, add appropriate icons to the respective cards.
+2. In the Create New Order screen, the border around the incrementer text field in the added order items doesn't look good. Please remove it.
+Also, I have one suggestion to discuss: Should we add a global loading screen while pages are loading, or is it better to leave it as it is?

@@ -1,0 +1,769 @@
+/* =========================================================
+   NEXUS — Order & Inventory Management System
+   ========================================================= */
+
+
+/* =========================================================
+   01. Design Variables
+   ========================================================= */
+
+:root {
+    /* Primary Colors */
+    --color-primary: #4149bc;
+    --color-primary-hover: #303899;
+    --color-primary-light: #f1f3fd;
+
+    /* Background Colors */
+    --color-background: #f3f5fa;
+    --color-surface: #ffffff;
+    --color-readonly: #f7f8fb;
+
+    /* Text Colors */
+    --color-text: #17243c;
+    --color-muted: #62718b;
+    --color-link: #4049b7;
+
+    /* Navigation */
+    --color-header: #14223a;
+    --color-header-active: #31435e;
+    --color-header-text: #d4dded;
+    --color-accent: #6de6ce;
+
+    /* Borders */
+    --color-border: #dfe5ee;
+    --color-input-border: #d1d9e6;
+    --color-divider: #e6ebf2;
+    --color-focus: #9baeff;
+
+    /* Status Colors */
+    --color-success: #076a54;
+    --color-danger: #a13246;
+    --color-warning: #a15b00;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 15px;
+
+    /* Shadows */
+    --shadow-card: 0 3px 6px #13224504;
+}
+
+
+/* =========================================================
+   02. Global Styles
+   ========================================================= */
+
+[x-cloak] {
+    display: none !important;
+}
+
+body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+main {
+    padding-bottom: 35px !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   03. Typography
+   ========================================================= */
+
+h1 {
+    font-size: 29px;
+    font-weight: 730;
+    letter-spacing: -1px;
+    margin: 28px 0 20px;
+}
+
+h2 {
+    font-size: 17px;
+    font-weight: 680;
+    letter-spacing: -0.35px;
+    margin-bottom: 16px;
+}
+
+strong {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+small {
+    display: block;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   04. Application Layout
+   ========================================================= */
+
+.shell {
+    max-width: 1210px;
+    margin: auto;
+    padding: 0 30px;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
+    align-items: start;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   05. Header & Navigation
+   ========================================================= */
+
+header {
+    background: var(--color-header);
+    color: var(--color-surface);
+}
+
+header nav {
+    min-height: 72px;
+    gap: 50px;
+}
+
+/* Application Logo */
+
+.brand {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: var(--color-accent);
+    font-size: 25px;
+    vertical-align: -1px;
+}
+
+/* Navigation Links */
+
+.links {
+    gap: 6px;
+}
+
+.links a {
+    color: var(--color-header-text);
+    padding: 10px 17px;
+    border-radius: var(--radius-md);
+    font-weight: 550;
+}
+
+.links a:hover,
+.links a[aria-current] {
+    background: var(--color-header-active);
+    color: var(--color-surface);
+}
+
+
+/* =========================================================
+   06. Cards & Sections
+   ========================================================= */
+
+section,
+dialog {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+/* Section Header */
+
+.between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+.between:first-child {
+    margin-top: 0;
+}
+
+.between h2 {
+    margin: 0;
+}
+
+/* Section Divider */
+
+.rule,
+.pager {
+    padding-top: 16px;
+    border-top: 1px solid var(--color-divider);
+    margin-top: 16px;
+}
+
+
+/* =========================================================
+   07. Form Elements
+   ========================================================= */
+
+button,
+input,
+select {
+    font: inherit;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-md);
+    padding: 10px 13px;
+    background: var(--color-surface);
+    color: inherit;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    font-weight: 400;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+input:read-only {
+    background: var(--color-readonly);
+}
+
+
+/* =========================================================
+   08. Buttons
+   ========================================================= */
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+    background: var(--color-primary-light);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Primary & Active Buttons */
+
+.primary,
+button[aria-pressed="true"],
+.pager button[aria-current] {
+    background: var(--color-primary);
+    color: var(--color-surface);
+    border-color: transparent;
+}
+
+.primary:hover:not(:disabled),
+button[aria-pressed="true"]:hover:not(:disabled),
+.pager button[aria-current]:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+/* Link Buttons */
+
+.link {
+    color: var(--color-link);
+    border: none;
+    padding: 5px;
+    font-weight: 600;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   09. Create Order — Product Catalogue
+   ========================================================= */
+
+.product {
+    border-top: 1px solid #eef1f6;
+    padding-top: 12px;
+}
+
+
+/* =========================================================
+   10. Create Order — Order Items
+   ========================================================= */
+
+.item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(80px, auto) auto;
+    align-items: center;
+    gap: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Quantity Incrementer */
+
+.step {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface);
+    transition: border-color 0.2s ease;
+}
+
+.step:focus-within {
+    border-color: #8b94c9;
+}
+
+/* Quantity Input */
+
+.step input {
+    width: 50px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    appearance: textfield;
+    box-shadow: none;
+}
+
+.step input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Remove Default Number Input Arrows */
+
+.step input::-webkit-inner-spin-button,
+.step input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+/* Increment & Decrement Buttons */
+
+.step button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: var(--color-readonly);
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.step button:first-child {
+    border-right: 1px solid var(--color-divider);
+}
+
+.step button:last-child {
+    border-left: 1px solid var(--color-divider);
+}
+
+.step button:hover:not(:disabled) {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.step button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.step button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+
+/* =========================================================
+   11. Inventory — Summary Cards
+   ========================================================= */
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Total Products Icon */
+
+.stat-icon {
+    flex: none;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 12px;
+    color: #3957c7;
+    background: #edf1ff;
+}
+
+/* Low Stock Card */
+
+.stat:nth-child(2) .stat-icon {
+    color: var(--color-warning);
+    background: #fff4db;
+}
+
+.stat:nth-child(2) strong {
+    color: var(--color-warning);
+}
+
+/* Out of Stock Card */
+
+.stat:last-child .stat-icon {
+    color: #b13245;
+    background: #ffebef;
+}
+
+.stat:last-child strong {
+    color: #b13245;
+}
+
+
+/* =========================================================
+   12. Search & Filter Tabs
+   ========================================================= */
+
+.tabs input {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   13. Data Tables
+   ========================================================= */
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    white-space: nowrap;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #edf0f6;
+}
+
+th {
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+td:last-child,
+th:last-child {
+    text-align: right;
+}
+
+
+/* =========================================================
+   14. Status Badges
+   ========================================================= */
+
+/* In Stock */
+
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: var(--radius-sm);
+    background: #e2f7ef;
+    color: #10664f;
+}
+
+/* Low Stock */
+
+.low {
+    background: #fff2d8;
+    color: #915100;
+}
+
+/* Out of Stock */
+
+.out {
+    background: #ffebeb;
+    color: #a12e40;
+}
+
+
+/* =========================================================
+   15. Alerts & Feedback Messages
+   ========================================================= */
+
+.error,
+.due {
+    color: var(--color-danger);
+}
+
+.good,
+.notice {
+    color: var(--color-success);
+}
+
+.error,
+.notice {
+    padding: 10px 0;
+}
+
+/* Empty & Loading States */
+
+.empty {
+    display: block;
+    color: var(--color-muted);
+    font-size: 13px;
+    padding: 20px 0;
+    text-align: center;
+}
+
+
+/* =========================================================
+   16. Pagination
+   ========================================================= */
+
+.pager small {
+    margin-right: auto;
+}
+
+.pager button,
+.pager select {
+    padding: 5px 8px;
+    min-width: 30px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   17. Dialogs & Modals
+   ========================================================= */
+
+dialog {
+    margin: auto;
+    width: min(500px, 95vw);
+    max-height: 90dvh;
+    overflow: auto;
+    color: inherit;
+}
+
+dialog::backdrop {
+    background: #12234183;
+}
+
+
+/* =========================================================
+   18. Responsive — Tablet
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .checkout-grid {
+        display: block;
+    }
+
+    .shell {
+        padding: 0 15px;
+    }
+
+    header nav {
+        gap: 12px;
+    }
+
+    .links a {
+        padding: 9px;
+    }
+
+    .tabs input {
+        flex-basis: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   19. Responsive — Inventory Cards
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .stat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        padding: 7px;
+        border-radius: 9px;
+    }
+
+}
+
+
+/* =========================================================
+   20. Responsive — Mobile
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    /* Navigation */
+
+    header nav {
+        flex-direction: column;
+        align-items: flex-start !important;
+        padding: 10px 14px !important;
+        gap: 4px;
+    }
+
+    .links {
+        font-size: 13px;
+        gap: 0;
+    }
+
+    .links a {
+        padding: 9px 8px;
+    }
+
+    /* Typography */
+
+    h1 {
+        font-size: 24px;
+        margin: 20px 0;
+    }
+
+    /* Cards */
+
+    section {
+        padding: 15px;
+    }
+
+    .stat {
+        padding: 10px;
+    }
+
+    .stat small {
+        font-size: 11px;
+    }
+
+    /* Order Items */
+
+    .item {
+        grid-template-columns: 1fr auto auto;
+    }
+
+    .item > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Search & Filters */
+
+    .tabs button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    /* Pagination */
+
+    .pager {
+        justify-content: center;
+    }
+
+    /* Product Catalogue */
+
+    .product {
+        gap: 7px;
+    }
+
+    .product button {
+        padding: 8px;
+    }
+
+    /* Data Tables */
+
+    td,
+    th {
+        padding: 12px 7px;
+    }
+
+}
+
+
+/* =========================================================
+   21. Print Styles — Order Receipt
+   ========================================================= */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    header,
+    main > div > *:not(dialog),
+    dialog button {
+        display: none !important;
+    }
+
+    dialog[open] {
+        position: static;
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+    }
+
+    dialog::backdrop {
+        background: white;
+    }
+
+    body:has(dialog[open]) {
+        overflow: visible !important;
+    }
+
+}

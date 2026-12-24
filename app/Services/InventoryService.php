@@ -20,8 +20,11 @@ class InventoryService
         }
 
         if ($lowStockOnly) {
-            $query->lowStock()
-                ->orderBy('stock_on_hand');
+            $query->lowStock()->orderBy('stock_on_hand');
+        }
+
+        if ($filters['out_of_stock'] ?? false) {
+            $query->where('stock_on_hand', 0);
         }
 
         return $query->orderBy('name')->orderBy('id')->paginate(
