@@ -96,7 +96,8 @@ To try a new customer, enter an unused example email and supply a name. To exerc
 - Each normalized email identifies one customer. New customers need a name. Existing customer names stay unchanged.
 - Repeated product lines are combined before stock checks and tax rounding. A shortage rejects the whole sale.
 - The cashier screen requires sufficient cash. API clients may omit payment, which leaves both payment fields null.
-- Low stock means strictly below the configured threshold. With a threshold of 10, zero counts as both low and out of stock. The summary counts overlap.
+- The low-stock API returns all products below the configured threshold.
+  The inventory screen separates products with positive low stock from out-of-stock products using the optional `available_only` filter.
 - Inventory is a read-only view. Orders reduce stock. Restocking, refunds, login and real email delivery are outside this exercise.
 
 See [Technical decisions](docs/TECHNICAL_DECISIONS.md) for locking, receipt history, queue failures and limitations.

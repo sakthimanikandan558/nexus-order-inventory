@@ -10,7 +10,7 @@
         <div class="grid grid-cols-3 gap-2 sm:gap-5">
             @foreach ([
                 'total_products' => 'Total products',
-                'low_stock_products' => 'Low stock',
+                'available_low_stock_products' => 'Low stock',
                 'out_of_stock_products' => 'Out of stock',
             ] as $key => $title)
                 <section class="stat">
@@ -26,7 +26,7 @@
                     >
                         @if ($key === 'total_products')
                             <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5" />
-                        @elseif ($key === 'low_stock_products')
+                        @elseif ($key === 'available_low_stock_products')
                             <path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.1" />
                         @else
                             <circle cx="12" cy="12" r="9.5" />
@@ -68,7 +68,7 @@
             </div>
 
             <small class="my-4" x-show="list.meta.inventory">
-                Low stock means fewer than
+                Low stock means more than zero and fewer than
                 <span x-text="list.meta.inventory?.low_stock_threshold"></span> units.
             </small>
 

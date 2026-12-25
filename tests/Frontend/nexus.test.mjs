@@ -51,6 +51,7 @@ test('server filters and history search persist on subsequent pages',async()=>{
  assert.equal(url.searchParams.get('page'),'2')
  inv.apply('low')
  assert.equal(url.pathname,'/api/products/low-stock')
+ assert.equal(url.searchParams.get('available_only'), '1')
  assert.equal(url.searchParams.get('page'),'1')
  const h=historyPage()
  h.email='a+b@example.com'
